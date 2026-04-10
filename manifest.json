@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "StageUi | Leigos",
+  "version": "1.0",
+  "description": "Prompts Ilimitados\nna Lovable — Sem Consumir Créditos",
+  "permissions": [
+    "storage",
+    "scripting",
+    "webRequest",
+    "cookies",
+    "sidePanel",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*.lovable.dev/*",
+    "https://*.supabase.co/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://echnvnfamojrwdemcjmu.supabase.co https://api.lovable.dev; font-src 'self';"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.lovable.dev/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "action": {
+    "default_icon": "icon.png",
+    "default_title": "StageUi | Leigos"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}
